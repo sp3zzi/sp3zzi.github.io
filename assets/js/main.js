@@ -82,7 +82,7 @@
     links.forEach(a => page && a.hash === '#' + page.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     board.inert = !!page;
     scrollTo(0, 0);
-    if (!page) { if (prev && !first) chips[pages.indexOf(prev)].focus({ preventScroll: true }); return; }
+    if (!page) { if (prev && !first) restoreFocus(chips[pages.indexOf(prev)]); return; }
     page.querySelector('.inner').scrollTop = 0;
     if (!first) page.querySelector('h2').focus({ preventScroll: true });
     if (first || calm.matches) return;
@@ -112,6 +112,16 @@
 })();
 /* Barra: ogni tasto si alza in proporzione alla distanza dal cursore,
    e raggiunge il valore con un piccolo ritardo morbido (niente scatti). */
+/* Ricorda se si sta usando dito/mouse o tastiera: il riquadro di selezione
+   sul chip appena chiuso serve solo a chi naviga da tastiera. */
+let usingPointer = false;
+addEventListener('pointerdown', () => { usingPointer = true; }, true);
+addEventListener('keydown', () => { usingPointer = false; }, true);
+function restoreFocus(chip) {
+  if (!usingPointer) chip.focus({ preventScroll: true });
+  else if (document.activeElement) document.activeElement.blur();
+}
+
 (function () {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const dock = document.querySelector('.dock');
