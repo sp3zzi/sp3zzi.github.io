@@ -1,339 +1,153 @@
 /* ===================================================
    PORTFOLIO — Andrea Speziari
-   File: main.js
-   Design "Strati a cassetti": quattro lastre impilate che
-   scorrono fuori e diventano la pagina.
+   File: main.js — design "Circuito stampato"
 =================================================== */
+(() => {
+  const board = document.getElementById('home'), svg = board.querySelector('.traces'), mcu = document.getElementById('mcu');
+  const chips = [...board.querySelectorAll('.chip')], pages = [...document.querySelectorAll('.page')];
+  const links = [...document.querySelectorAll('.dock a[href^="#"]')], dock = document.querySelector('.dock');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let routes = [], current = null, inside = false;
 
-(function () {
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const finePointer = window.matchMedia('(pointer: fine)').matches;
+  /* posizione nel layout (ignora le trasformazioni del passaggio del mouse) */
+  const box = el => { let x = 0, y = 0, n = el; while (n && n !== board) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+    return { l: x, t: y, w: el.offsetWidth, h: el.offsetHeight, r: x + el.offsetWidth, b: y + el.offsetHeight }; };
+  const d = pts => 'M' + pts.map(p => p.join(' ')).join('L');
+  /* orizzontale, verticale, orizzontale con angoli a 45 gradi, come in un vero sbroglio */
+  const zig = (x0, y0, xv, x1, y1) => {
+    const sx = Math.sign(x1 - x0), sy = Math.sign(y1 - y0), c = Math.min(14, Math.abs(y1 - y0) / 2, Math.abs(xv - x0), Math.abs(x1 - xv));
+    return sy === 0 ? [[x0, y0], [x1, y1]] : [[x0, y0], [xv - sx * c, y0], [xv, y0 + sy * c], [xv, y1 - sy * c], [xv + sx * c, y1], [x1, y1]];
+  };
 
-  const home = document.getElementById('home');
-  const stack = document.getElementById('stack');
-  const tilt = document.getElementById('tilt');
-  const slabs = [...stack.querySelectorAll('.slab')];
-  const links = [...document.querySelectorAll('.legend a')];
-  const panels = [...document.querySelectorAll('.panel')];
-  const dock = document.querySelector('.dock');
-  const dockItems = [...dock.querySelectorAll('button, a')];
-  const dockButtons = [...dock.querySelectorAll('button')];
-
-  // Posizione della pila a riposo (deve coincidere con .stack nel CSS)
-  const ISO = 'translate(0px,0px) scale(1) rotateX(56deg) rotateZ(-36deg)';
-  const EASE = 'cubic-bezier(.7,0,.2,1)';
-  const EASE_OUT = 'cubic-bezier(.2,.85,.25,1)';
-
-  // Altezza di ogni cassetto nella pila: il primo è in cima
-  const depth = (i) => (3 - i) * (window.innerWidth <= 760 ? 50 : 96);
-  const setDepth = () => slabs.forEach((s, i) => s.style.setProperty('--z', depth(i) + 'px'));
-
-  let open = -1;     // sezione mostrata (-1 = home)
-  let wanted = -1;   // sezione richiesta dall'utente
-  let busy = false;  // true mentre un'animazione è in corso
-  let targets = {};  // misure di arrivo già calcolate
-
-  panels.forEach((p) => { p.hidden = true; });
-  setDepth();
-  window.addEventListener('resize', () => { setDepth(); targets = {}; });
-
-
-  /* ===== NAVIGAZIONE =====
-     Ogni clic aggiorna solo "wanted"; sync() porta la pagina fin lì,
-     un passaggio alla volta. Così nessun clic va perso. */
-
-  const indexFromHash = () => panels.findIndex((p) => p.id === location.hash.slice(1));
-
-  async function sync() {
-    if (busy) return;
-    busy = true;
-    try {
-      while (wanted !== open) {
-        if (open < 0) await openPanel(wanted);
-        else if (wanted < 0) await closePanel();
-        else await swapPanel(wanted);
+  function draw() {
+    const u = box(mcu), phone = innerWidth <= 760;
+    routes = chips.map((chip, i) => {
+      const k = box(chip), left = i % 2 === 0, top = i < 2, lines = [];
+      if (!phone) {
+        const x0 = left ? k.r + 13 : k.l - 13, x1 = left ? u.l - 14 : u.r + 14;
+        const cy = k.t + k.h / 2, ty = u.t + u.h * (top ? .28 : .72);
+        const sx = left ? 1 : -1, sy = Math.sign(ty - cy) || 1;
+        for (let n = -1; n <= 1; n++) {
+          const xv = (x0 + x1) / 2 - n * 11 * sx * sy;
+          lines.push(zig(x0, cy + n * 18, xv, x1, ty + n * 14));
+        }
+      } else if (top) {
+        const cx = k.l + k.w / 2;
+        for (let n = -1; n <= 1; n++) lines.push([[cx + n * 14, k.t], [cx + n * 14, u.b + 12]]);
+      } else {
+        const mid = board.clientWidth / 2, x = mid + (left ? -5 : 5), end = left ? k.r + 8 : k.l - 8;
+        const y = k.t + k.h / 2, s = left ? -1 : 1;
+        lines.push([[x, u.b + 12], [x, y - 9], [x + s * 5, y], [end, y]]);
       }
-    } finally {
-      busy = false;
-    }
-  }
-
-  function goTo(i) {
-    if (i === wanted) return;
-    const url = '#' + panels[i].id;
-    // Dalla home si aggiunge un passo alla cronologia, così "Indietro" richiude
-    if (wanted < 0) history.pushState({ fromHome: true }, '', url);
-    else history.replaceState(history.state, '', url);
-    wanted = i;
-    sync();
-  }
-
-  function goHome() {
-    if (wanted < 0) return;
-    if (history.state && history.state.fromHome) {
-      history.back(); // ci pensa "popstate"
-    } else {
-      history.replaceState(null, '', location.pathname + location.search);
-      wanted = -1;
-      sync();
-    }
-  }
-
-  window.addEventListener('popstate', () => { wanted = indexFromHash(); sync(); });
-
-
-  /* ===== APERTURA, CHIUSURA, CAMBIO PAGINA ===== */
-
-  function markDock(i) {
-    dockButtons.forEach((b, j) => b.setAttribute('aria-current', String(j === i)));
-  }
-
-  function highlight(i) {
-    slabs.forEach((s, j) => {
-      s.classList.toggle('hot', j === i);
-      // I cassetti sopra quello estratto si alzano, per scoprirne l'anteprima
-      s.classList.toggle('up', i > 0 && j < i);
+      return lines;
     });
-    links.forEach((a, j) => a.classList.toggle('hot', j === i));
-    stack.classList.toggle('dim', i >= 0);
+    let out = routes.flat().map(p => `<path d="${d(p)}"/><circle cx="${p.at(-1)[0]}" cy="${p.at(-1)[1]}" r="3"/>`).join('');
+    /* bus di ritorno verso il connettore J1, solo su schermo grande */
+    if (!phone) for (let n = -3; n <= 3; n++) {
+      const x = u.l + u.w / 2 + n * 14, y = board.clientHeight + 20;
+      out += `<path d="M${x} ${u.b + 14}L${x} ${y}"/>`;
+    }
+    svg.innerHTML = out;
   }
 
-  // Dove deve arrivare la pila per diventare la pagina i
-  function measure(i) {
-    if (targets[i]) return targets[i];
-    const p = panels[i];
-    const wasHidden = p.hidden;
-    p.hidden = false;
-    p.style.visibility = 'hidden';
-    const title = p.querySelector('.ph h2').getBoundingClientRect();
-    const box = p.querySelector('.pin').getBoundingClientRect();
-    p.hidden = wasHidden;
-    p.style.visibility = '';
-
-    const w = stack.offsetWidth;
-    const h = stack.offsetHeight;
-    const k = Math.min(box.width / w, (window.innerHeight * 0.62) / h);
-    const before = stack.style.transform;
-    stack.style.transform = ISO;
-    const now = stack.getBoundingClientRect();
-    stack.style.transform = before;
-
-    const x = box.left + (w * k) / 2 - (now.left + now.width / 2);
-    const y = title.top + (h * k) / 2 - (now.top + now.height / 2);
-    targets[i] = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${k.toFixed(4)}) rotateX(0deg) rotateZ(0deg)`;
-    return targets[i];
-  }
-
-  function showPanel(i) {
-    const p = panels[i];
-    p.hidden = false;
-    p.scrollTop = 0;
-    requestAnimationFrame(() => p.classList.add('in'));
-    p.querySelector('h2').focus({ preventScroll: true });
-  }
-
-  function hidePanel(i) {
-    const p = panels[i];
-    p.getAnimations().forEach((a) => a.cancel());
-    p.hidden = true;
-    p.classList.remove('in');
-  }
-
-  async function openPanel(i) {
-    const to = reduceMotion ? null : measure(i);
-    highlight(-1);
-    open = i;
-    markDock(i);
-
-    if (!reduceMotion) {
-      const slab = slabs[i];
-      tilt.style.transition = 'transform .5s ' + EASE_OUT;
-      tilt.style.transform = 'none';
-
-      // 1. il cassetto scorre fuori del tutto
-      await slab.animate([
-        { transform: getComputedStyle(slab).transform },
-        { transform: `translateZ(${depth(i) + 30}px) translateY(${slab.offsetHeight * 0.95}px)` }
-      ], { duration: 420, easing: 'cubic-bezier(.3,0,.2,1)', fill: 'forwards' }).finished;
-
-      // 2. la pila si raddrizza e gli altri cassetti spariscono
-      const from = getComputedStyle(slab).transform;
-      slabs.forEach((s, j) => {
-        if (j === i) {
-          s.animate([{ transform: from }, { transform: 'translateZ(0px)' }],
-            { duration: 900, easing: EASE, fill: 'forwards' });
-        } else {
-          s.animate([
-            { transform: getComputedStyle(s).transform, opacity: 1 },
-            { transform: `translateZ(${depth(j) - 200}px)`, opacity: 0 }
-          ], { duration: 600, delay: Math.abs(j - i) * 40, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' });
+  /* il segnale: parte dal chip centrale e corre una volta fino al chip */
+  chips.forEach((chip, i) => {
+    let segs = [];
+    const off = () => { segs.forEach(s => s.remove()); segs = []; };
+    const on = () => {
+      off(); if (calm.matches || !routes[i]) return;
+      routes[i].forEach(line => {
+        const pts = [...line].reverse(); let t = 0;
+        for (let j = 1; j < pts.length; j++) {
+          const [ax, ay] = pts[j - 1], [bx, by] = pts[j], len = Math.hypot(bx - ax, by - ay);
+          if (!len) continue;
+          const el = document.createElement('i'), base = `translate(${ax}px,${ay}px) rotate(${Math.atan2(by - ay, bx - ax)}rad)`;
+          el.className = 'sig'; el.style.width = len + 'px'; board.append(el); segs.push(el);
+          const dur = len * 1.5;
+          el.animate([{ transform: base + ' scaleX(0)' }, { transform: base + ' scaleX(1)' }], { duration: dur, delay: t, fill: 'both' });
+          t += dur;
         }
-      });
-      await stack.animate([{ transform: ISO }, { transform: to }],
-        { duration: 900, easing: EASE, fill: 'forwards' }).finished;
-      slab.querySelector('.face').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, fill: 'forwards' });
-      panels[i].animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240 });
-    }
-
-    showPanel(i);
-    home.style.visibility = 'hidden';
-  }
-
-  async function closePanel() {
-    const i = open;
-    open = -1;
-    markDock(-1);
-    home.style.visibility = '';
-
-    if (!reduceMotion) {
-      await panels[i].animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' }).finished;
-    }
-    hidePanel(i);
-
-    if (!reduceMotion) {
-      // Si azzerano TUTTE le animazioni: dopo un cambio pagina la faccia
-      // trasparente può essere quella di un altro cassetto
-      stack.getAnimations({ subtree: true }).forEach((a) => a.cancel());
-      const running = [stack.animate([{ transform: measure(i) }, { transform: ISO }], { duration: 850, easing: EASE })];
-      slabs.forEach((s, j) => {
-        const rest = `translateZ(${depth(j)}px)`;
-        if (j === i) {
-          s.animate([{ transform: 'translateZ(0px)' }, { transform: rest }], { duration: 850, easing: EASE });
-        } else {
-          s.animate([{ transform: `translateZ(${depth(j) - 200}px)`, opacity: 0 }, { transform: rest, opacity: 1 }],
-            { duration: 700, delay: 200 + Math.abs(j - i) * 50, easing: EASE_OUT, fill: 'backwards' });
-        }
-      });
-      await running[0].finished;
-    }
-
-    links[i].focus({ preventScroll: true });
-  }
-
-  async function swapPanel(i) {
-    const from = open;
-    const dir = i > from ? 1 : -1;
-    open = i;
-    markDock(i);
-
-    if (!reduceMotion) {
-      await panels[from].animate(
-        [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateY(${-dir * 24}px) scale(.98)` }],
-        { duration: 220, easing: 'cubic-bezier(.5,0,.75,0)' }).finished;
-    }
-    hidePanel(from);
-    showPanel(i);
-    if (!reduceMotion) {
-      panels[i].animate(
-        [{ opacity: 0, transform: `translateY(${dir * 28}px)` }, { opacity: 1, transform: 'none' }],
-        { duration: 420, easing: EASE_OUT });
-    }
-  }
-
-
-  /* ===== COMANDI ===== */
-
-  [...slabs, ...links].forEach((el) => {
-    const i = Number(el.dataset.i);
-    el.addEventListener('pointerenter', () => { highlight(i); if (!reduceMotion && !busy) measure(i); });
-    el.addEventListener('pointerleave', () => highlight(-1));
-    el.addEventListener('focus', () => highlight(i));
-    el.addEventListener('blur', () => highlight(-1));
-    el.addEventListener('click', (e) => { e.preventDefault(); goTo(i); });
-  });
-
-  dockButtons.forEach((b) => b.addEventListener('click', () => goTo(Number(b.dataset.i))));
-
-  panels.forEach((p) => {
-    p.querySelector('.back').addEventListener('click', goHome);
-    p.querySelectorAll('.ms').forEach((m) => m.addEventListener('click', () => {
-      const j = Number(m.dataset.j);
-      if (j === wanted) goHome();
-      else goTo(j);
-    }));
-  });
-
-  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') goHome(); });
-
-
-  /* ===== MOVIMENTI LEGATI AL MOUSE ===== */
-
-  if (finePointer && !reduceMotion) {
-    // La pila si inclina leggermente seguendo il cursore
-    let px = 0, py = 0, frame = 0;
-    window.addEventListener('pointermove', (e) => {
-      px = e.clientX / window.innerWidth - 0.5;
-      py = e.clientY / window.innerHeight - 0.5;
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        if (open < 0) tilt.style.transform = `rotateX(${(-py * 5).toFixed(2)}deg) rotateY(${(px * 7).toFixed(2)}deg)`;
-      });
-    }, { passive: true });
-
-    // Barra in basso: le icone vicine al cursore si ingrandiscono
-    const colors = 'background-color .25s,color .25s';
-    let centers = [], mouseX = null, dockFrame = 0;
-    const paint = () => {
-      dockFrame = 0;
-      dockItems.forEach((b, i) => {
-        const s = mouseX === null ? 1 : 1 + Math.max(0, 1 - Math.abs(mouseX - centers[i]) / 110) * 0.32;
-        b.style.transform = s === 1 ? '' : `scale(${s.toFixed(3)})`;
       });
     };
-    const schedule = () => { if (!dockFrame) dockFrame = requestAnimationFrame(paint); };
-    dock.addEventListener('pointerenter', () => {
-      dockItems.forEach((b) => { b.style.transition = colors; });
-      centers = dockItems.map((b) => { const r = b.getBoundingClientRect(); return r.left + r.width / 2; });
-    });
-    dock.addEventListener('pointermove', (e) => { mouseX = e.clientX; schedule(); }, { passive: true });
-    dock.addEventListener('pointerleave', () => {
-      mouseX = null;
-      dockItems.forEach((b) => { b.style.transition = 'transform .3s cubic-bezier(.3,1.3,.5,1),' + colors; });
-      schedule();
-    });
-  }
-
-
-  /* ===== ANTEPRIME DEI PROGETTI ===== */
-
-  document.querySelectorAll('.pv').forEach((button) => {
-    const label = button.textContent.trim();
-    button.addEventListener('click', () => {
-      const expand = button.getAttribute('aria-expanded') !== 'true';
-      button.setAttribute('aria-expanded', String(expand));
-      button.textContent = expand ? label.replace('Mostra', 'Nascondi') : label;
-      document.getElementById(button.getAttribute('aria-controls')).classList.toggle('open', expand);
-    });
+    chip.addEventListener('pointerenter', on); chip.addEventListener('focus', on);
+    chip.addEventListener('pointerleave', off); chip.addEventListener('blur', off);
   });
 
-
-  /* ===== ENTRATA E LINK DIRETTI ===== */
-
-  function intro() {
-    if (reduceMotion) return;
-    document.querySelectorAll('.intro h1 i').forEach((el, k) => el.animate(
-      [{ transform: 'translateY(105%)' }, { transform: 'none' }],
-      { duration: 900, delay: 120 + k * 110, easing: EASE_OUT, fill: 'backwards' }));
-    document.querySelectorAll('.intro .lead, .intro .badge, .legend li').forEach((el, k) => el.animate(
-      [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }],
-      { duration: 600, delay: 450 + k * 70, easing: 'ease-out', fill: 'backwards' }));
-    stack.animate(
-      [{ transform: ISO.replace('translate(0px,0px) scale(1)', 'translate(0px,40px) scale(.9)'), opacity: 0 },
-       { transform: ISO, opacity: 1 }],
-      { duration: 900, easing: EASE_OUT });
-    slabs.forEach((s, j) => s.animate(
-      [{ transform: 'translateZ(0px)' }, { transform: `translateZ(${depth(j)}px)` }],
-      { duration: 1000, delay: 300 + (3 - j) * 120, easing: 'cubic-bezier(.2,.9,.25,1.12)', fill: 'backwards' }));
+  /* navigazione: l'indirizzo decide quale pagina è aperta */
+  function show(first) {
+    const page = pages.find(p => '#' + p.id === location.hash) || null;
+    if (page === current) return;
+    const prev = current; current = page;
+    pages.forEach(p => p.classList.toggle('on', p === page));
+    links.forEach(a => page && a.hash === '#' + page.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    board.inert = !!page;
+    scrollTo(0, 0);
+    if (!page) { if (prev && !first) chips[pages.indexOf(prev)].focus({ preventScroll: true }); return; }
+    page.querySelector('.inner').scrollTop = 0;
+    if (!first) page.querySelector('h2').focus({ preventScroll: true });
+    if (first || calm.matches) return;
+    const shell = page.querySelector('.shell'), from = chips[pages.indexOf(page)].getBoundingClientRect(), to = shell.getBoundingClientRect();
+    shell.animate([
+      { transform: `translate(${from.left - to.left}px,${from.top - to.top}px) scale(${from.width / to.width},${from.height / to.height})` },
+      { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.3,.9,.2,1)' });
+    page.querySelector('.inner').animate([{ opacity: 0 }, { opacity: 0, offset: .55 }, { opacity: 1 }], { duration: 520 });
   }
-
-  // Aspetta i font (al massimo 1,2 secondi) prima di animare il nome
-  const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
-  Promise.race([fonts, new Promise((r) => setTimeout(r, 1200))]).then(() => {
-    intro();
-    const first = indexFromHash();
-    if (first >= 0) {
-      setTimeout(() => { wanted = first; sync(); }, reduceMotion ? 0 : 900);
-    }
+  const close = () => {
+    if (inside) { history.back(); return; }
+    history.replaceState(null, '', location.pathname + location.search); show();
+  };
+  addEventListener('hashchange', () => show());
+  addEventListener('popstate', () => show());
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    if (a.hash === '#home') { e.preventDefault(); inside = false; history.pushState(null, '', location.pathname + location.search); show(); return; }
+    if (!current) inside = true;
+    else { e.preventDefault(); history.replaceState(null, '', a.hash); show(); }
   });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && current) close(); });
+
+  new ResizeObserver(draw).observe(board);
+  document.fonts.ready.then(draw);
+  show(true);
+})();
+/* Barra: ogni tasto si alza in proporzione alla distanza dal cursore,
+   e raggiunge il valore con un piccolo ritardo morbido (niente scatti). */
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const dock = document.querySelector('.dock');
+  const items = [...dock.querySelectorAll('a')];
+  const pads = items.map((a) => a.querySelector('.pad'));
+  const RADIUS = 170;            // fin dove si sente il cursore, in pixel
+  const k = items.map(() => 0);
+  let mouseX = null, centers = [], frame = 0, last = 0;
+
+  function target(i) {
+    if (mouseX === null) return items[i].matches(':focus-visible') ? 1 : 0;
+    const d = Math.min(Math.abs(mouseX - centers[i]) / RADIUS, 1);
+    return (1 + Math.cos(Math.PI * d)) / 2;
+  }
+  function tick(now) {
+    const ease = 1 - Math.exp(-Math.min(now - last, 40) / 75);
+    last = now;
+    let moving = false;
+    k.forEach((value, i) => {
+      const goal = target(i);
+      k[i] = Math.abs(goal - value) < 0.002 ? goal : value + (goal - value) * ease;
+      if (k[i] !== goal) moving = true;
+      pads[i].style.setProperty('--k', k[i].toFixed(4));
+    });
+    frame = moving ? requestAnimationFrame(tick) : 0;
+  }
+  function wake() {
+    if (!frame) { last = performance.now(); frame = requestAnimationFrame(tick); }
+  }
+  dock.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    if (mouseX === null) centers = items.map((a) => { const r = a.getBoundingClientRect(); return r.left + r.width / 2; });
+    mouseX = e.clientX;
+    wake();
+  }, { passive: true });
+  dock.addEventListener('pointerleave', () => { mouseX = null; wake(); });
+  dock.addEventListener('focusin', wake);
+  dock.addEventListener('focusout', wake);
 })();
