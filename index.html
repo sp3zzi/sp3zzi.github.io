@@ -7,420 +7,339 @@
     name="description"
     content="Portfolio e curriculum di Andrea Speziari, studente al terzo anno di Ingegneria Informatica all'Università degli Studi di Brescia. Progetti web, tool digitali e sperimentazione pratica."
   />
+  <meta name="theme-color" content="#0a0c12" />
   <title>Andrea Speziari | Portfolio</title>
+  <link rel="canonical" href="https://sp3zzi.github.io/" />
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:url" content="https://sp3zzi.github.io/" />
+  <meta property="og:title" content="Andrea Speziari | Portfolio" />
+  <meta property="og:description" content="Studente al terzo anno di Ingegneria Informatica all'Università degli Studi di Brescia. Progetti web, tool digitali e piccole soluzioni pratiche." />
+  <meta property="og:image" content="https://sp3zzi.github.io/assets/images/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;700;800&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="assets/css/style.css" />
+  <!-- Se JavaScript è attivo lo stile nasconde e anima; se è spento, tutto resta visibile. -->
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <canvas id="route-bg" aria-hidden="true"></canvas>
-  <a class="skip-link" href="#main-content">Salta al contenuto</a>
+  <a class="skip" href="#legend">Salta al contenuto</a>
 
-  <div class="app-shell">
+  <!-- ===== HOME: nome, indice e cassetti ===== -->
+  <main class="home" id="home">
+    <div class="intro">
+      <h1 aria-label="Andrea Speziari"><span aria-hidden="true"><i>Andrea</i></span><span aria-hidden="true"><i>Speziari</i></span></h1>
+      <p class="lead">Studente al terzo anno di Ingegneria Informatica all'Università degli Studi di Brescia. Sviluppo progetti web, tool digitali e piccole soluzioni pratiche.</p>
+      <p class="badge"><i aria-hidden="true"></i>Aperto a opportunità</p>
+    </div>
 
-    <!-- ===== SIDEBAR ===== -->
-    <aside class="sidebar" aria-label="Profilo">
-      <div class="sidebar-top">
-        <!-- Placeholder avatar: sostituire con <img src="assets/images/avatar.jpg" alt="Andrea Speziari" class="avatar"> quando disponibile -->
-        <div class="avatar-placeholder" aria-hidden="true">
-          <span>AS</span>
+    <ul class="legend" id="legend" aria-label="Le sezioni del portfolio">
+        <li><a href="#chi-sono" data-i="0"><span class="ln">Chi sono</span><span class="ls">Chi sono e di cosa mi occupo</span></a></li>
+        <li><a href="#percorso" data-i="1"><span class="ln">Percorso</span><span class="ls">Il percorso universitario, skills e certificazione</span></a></li>
+        <li><a href="#progetti" data-i="2"><span class="ln">Progetti</span><span class="ls">Azienda Finder e siti per attività locali</span></a></li>
+        <li><a href="#contatti" data-i="3"><span class="ln">Contatti</span><span class="ls">Email, GitHub e CV</span></a></li>
+    </ul>
+
+    <!-- Cassetti: scorciatoia visiva, le stesse voci sono nell'indice qui sopra -->
+    <div class="scene" aria-hidden="true">
+      <div class="tilt" id="tilt"><div class="stack" id="stack">
+        <div class="slab" data-i="0">
+          <div class="face">
+            <div class="pre">
+              <p class="pt">Ciao, sono Andrea</p>
+              <ul class="pl"><li>Sviluppo web</li><li>Tool e automazione</li><li>UI / UX</li><li>AI applicata, in apprendimento</li></ul>
+            </div>
+          </div>
+          <div class="edge"><span>Chi sono</span></div>
+          <div class="side"></div>
+        </div>
+        <div class="slab" data-i="1">
+          <div class="face">
+            <div class="pre">
+              <ul class="pr"><li><b>Primo anno</b><span>7 corsi</span></li><li><b>Secondo anno</b><span>8 corsi</span></li><li><b>Terzo anno</b><span>in corso</span></li></ul>
+              <p class="pn">Python Pro 2026, Udemy</p>
+            </div>
+          </div>
+          <div class="edge"><span>Percorso</span></div>
+          <div class="side"></div>
+        </div>
+        <div class="slab" data-i="2">
+          <div class="face">
+            <div class="pre">
+              <ul class="pr"><li><b>Azienda Finder</b><span>Tool web</span></li><li><b>Siti per attività locali</b><span>Siti web</span></li></ul>
+            </div>
+          </div>
+          <div class="edge"><span>Progetti</span></div>
+          <div class="side"></div>
+        </div>
+        <div class="slab" data-i="3">
+          <div class="face">
+            <div class="pre">
+              <ul class="pr"><li><b>spezioandre@gmail.com</b><span>Email</span></li><li><b>github.com/sp3zzi</b><span>GitHub</span></li><li><b>Curriculum</b><span>PDF</span></li></ul>
+            </div>
+          </div>
+          <div class="edge"><span>Contatti</span></div>
+          <div class="side"></div>
+        </div>
+      </div></div>
+    </div>
+  </main>
+
+  <!-- ===== PAGINA: CHI SONO ===== -->
+  <section class="panel" id="chi-sono" data-i="0" aria-labelledby="h-chi-sono">
+    <div class="pin">
+      <header class="ph">
+        <div class="phl">
+          <button type="button" class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg><span>Torna agli strati</span></button>
+          <h2 id="h-chi-sono" tabindex="-1">Chi sono</h2>
+        </div>
+        <nav class="mini" aria-label="Strati"><div class="mstack">
+          <button type="button" class="ms on" data-j="0" aria-label="Vai a Chi sono" aria-current="true"></button>
+          <button type="button" class="ms" data-j="1" aria-label="Vai a Percorso"></button>
+          <button type="button" class="ms" data-j="2" aria-label="Vai a Progetti"></button>
+          <button type="button" class="ms" data-j="3" aria-label="Vai a Contatti"></button>
+        </div></nav>
+      </header>
+      <div class="pb">
+        <div class="cols">
+          <div>
+            <h3 class="hello">Ciao, sono Andrea</h3>
+            <p class="lead">Sono uno studente al terzo anno di Ingegneria Informatica presso l'Università degli Studi di Brescia. Nel tempo libero sviluppo progetti web, tool digitali e piccole soluzioni pratiche, con l'obiettivo di fare esperienza, migliorare ogni giorno e costruire competenze sempre più solide.</p>
+            <p>Mi piace trasformare idee concrete in progetti funzionanti: negli ultimi lavori ho sperimentato siti web, interfacce, tool di automazione e piccoli sistemi utili, cercando sempre un equilibrio tra semplicità, chiarezza e utilità reale.</p>
+            <p>Sto ancora costruendo esperienza, quindi preferisco restare aperto a più possibilità: sviluppo web, automazione, AI applicata, software e strumenti utili. In questa fase voglio soprattutto mettermi alla prova, imparare più skill possibili e capire sul campo dove posso dare il meglio.</p>
+          </div>
+          <div>
+            <h3 class="h3">Di cosa mi occupo</h3>
+            <ul class="dl">
+              <li><b>Sviluppo Web</b><span>Siti e interfacce con HTML, CSS e JavaScript, curando struttura, leggibilità e responsive design.</span></li>
+              <li><b>Tool &amp; Automazione</b><span>Script e applicazioni Python per automatizzare processi, integrando API esterne e gestione dati.</span></li>
+              <li><b>UI / UX</b><span>Layout, gerarchia dei contenuti e usabilità mobile, con attenzione alla chiarezza visiva.</span></li>
+              <li><b>AI applicata</b><em>in apprendimento</em><span>Sto studiando come integrare modelli e API di intelligenza artificiale in progetti reali.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <footer class="site-footer">Andrea Speziari — Portfolio</footer>
+    </div>
+  </section>
+
+  <!-- ===== PAGINA: PERCORSO ===== -->
+  <section class="panel" id="percorso" data-i="1" aria-labelledby="h-percorso">
+    <div class="pin">
+      <header class="ph">
+        <div class="phl">
+          <button type="button" class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg><span>Torna agli strati</span></button>
+          <h2 id="h-percorso" tabindex="-1">Percorso e competenze</h2>
+        </div>
+        <nav class="mini" aria-label="Strati"><div class="mstack">
+          <button type="button" class="ms" data-j="0" aria-label="Vai a Chi sono"></button>
+          <button type="button" class="ms on" data-j="1" aria-label="Vai a Percorso" aria-current="true"></button>
+          <button type="button" class="ms" data-j="2" aria-label="Vai a Progetti"></button>
+          <button type="button" class="ms" data-j="3" aria-label="Vai a Contatti"></button>
+        </div></nav>
+      </header>
+      <div class="pb">
+        <div class="yrs">
+          <div class="yr">
+            <h3>Primo anno</h3>
+            <ul>
+              <li>Algebra e Geometria</li>
+              <li>Analisi Matematica I</li>
+              <li>Elementi di Chimica</li>
+              <li>Fisica Sperimentale I</li>
+              <li>Probabilità e Statistica</li>
+              <li>Fondamenti di Informatica e Programmazione</li>
+              <li>Lingua Straniera: Inglese</li>
+            </ul>
+          </div>
+          <div class="yr">
+            <h3>Secondo anno</h3>
+            <ul>
+              <li>Analisi Matematica e Ricerca Operativa</li>
+              <li>Fisica Sperimentale (Elettromagnetismo)</li>
+              <li>Calcolatori Elettronici</li>
+              <li>Circuiti Elettrici per l'Elettronica</li>
+              <li>Reti di Telecomunicazione</li>
+              <li>Economia Applicata all'Ingegneria</li>
+              <li>Fondamenti di Automatica</li>
+              <li>Programmazione Avanzata Java e C</li>
+            </ul>
+          </div>
+          <div class="yr">
+            <h3>Terzo anno <span class="now">In corso</span></h3>
+            <ul>
+              <li>Sistemi Operativi e Impianti Informatici</li>
+              <li>Ingegneria del Software</li>
+              <li>Linguaggi di Programmazione e Basi di Dati</li>
+              <li>Elettronica Generale</li>
+              <li>Normative TLC</li>
+              <li>Sistemi per l'Industria e PLC <em class="opt">a scelta</em></li>
+              <li>Tecnologie dei Linguaggi Artificiali <em class="opt">a scelta</em></li>
+            </ul>
+          </div>
+        </div>
+        <a class="ext" href="https://unibs.coursecatalogue.cineca.it/corsi/2021/1476?linguaCC=it&amp;codicione=0170106200800004" target="_blank" rel="noopener noreferrer">Scopri il mio percorso universitario</a>
+
+        <div class="cols mt">
+          <div>
+            <h3 class="h3">Skills &amp; Strumenti</h3>
+            <h4 class="sub">Linguaggi &amp; tool</h4>
+            <ul class="tags">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>Java</li>
+              <li>Python</li>
+              <li>Git</li>
+              <li>GitHub</li>
+              <li>VS Code</li>
+            </ul>
+            <h4 class="sub">In apprendimento</h4>
+            <ul class="tags">
+              <li class="l">JavaScript</li>
+              <li class="l">SQL</li>
+              <li class="l">AI applicata</li>
+              <li class="l">API integration</li>
+              <li class="l">UI/UX</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="h3">Certificazioni</h3>
+            <article class="card">
+              <p class="k">Udemy, Alessandro Bemporad. 27 settembre 2026, 20 ore</p>
+              <h4 class="ct">Python Pro 2026: La Guida Completa, da Zero a Professionista</h4>
+              <p><span class="done">Completato</span></p>
+              <p>Corso completo su Python: programmazione a oggetti, strutture dati, gestione dei file, virtual environment e database MongoDB. Nella parte finale ho lavorato sull'integrazione delle API di intelligenza artificiale (OpenAI/ChatGPT) all'interno dei programmi.</p>
+              <ul class="tags">
+                <li>Python</li>
+                <li>OOP</li>
+                <li>MongoDB</li>
+                <li>API OpenAI</li>
+              </ul>
+              <a class="ext" href="https://www.udemy.com/certificate/UC-b74bcde4-ae3c-4f52-b160-19e3155f8a5b/" target="_blank" rel="noopener noreferrer">Vedi l'attestato</a>
+            </article>
+          </div>
         </div>
 
-        <h1 class="sidebar-name">Andrea Speziari</h1>
-
-        <span class="status-badge">
-          <span class="status-dot"></span>
-          Aperto a opportunità
-        </span>
+        <div class="mt">
+          <h3 class="h3">Le mie competenze</h3>
+          <ul class="dl">
+            <li><b>Java</b><span>Il linguaggio dei miei studi: programmazione a oggetti e programmazione avanzata all’università.</span></li>
+            <li><b>HTML/CSS</b><span>Siti responsive, landing page e questo portfolio: layout, gerarchia e animazioni CSS.</span></li>
+            <li><b>JavaScript</b><span>L’interattività dei miei siti: animazioni, scroll-reveal e comportamento dell’interfaccia.</span></li>
+            <li><b>Python</b><span>Il linguaggio di Azienda Finder e del corso Udemy che ho completato a settembre 2026.</span></li>
+            <li><b>Flask</b><span>Il back-end di Azienda Finder, con endpoint REST per ricerca, archivio ed esportazione.</span></li>
+            <li><b>API</b><span>Google Places e OpenStreetMap in Azienda Finder, con controllo delle chiamate per limitare i costi; nel corso Python anche le API di OpenAI.</span></li>
+            <li><b>IA</b><span>Il campo che sto esplorando per capire come sfruttarla in progetti futuri.</span></li>
+          </ul>
+        </div>
       </div>
-
-      <ul class="sidebar-contacts">
-        <li>
-          <span class="sc-label">Email</span>
-          <a href="mailto:spezioandre@gmail.com" class="sc-value">spezioandre@gmail.com</a>
-        </li>
-        <!-- TODO: quando crei l'account LinkedIn, decommenta e inserisci il tuo link
-        <li>
-          <span class="sc-label">LinkedIn</span>
-          <a href="https://www.linkedin.com/in/TUO-PROFILO" target="_blank" rel="noopener noreferrer" class="sc-value">linkedin.com/in/TUO-PROFILO</a>
-        </li>
-        -->
-        <li>
-          <span class="sc-label">GitHub</span>
-          <a href="https://github.com/sp3zzi" target="_blank" rel="noopener noreferrer" class="sc-value">github.com/sp3zzi</a>
-        </li>
-        <li>
-          <span class="sc-label">Sede</span>
-          <span class="sc-value">Brescia, Italia</span>
-        </li>
-      </ul>
-
-      <!-- Il file CV va inserito in assets/docs/Andrea_Speziari_CV.pdf -->
-      <a href="assets/docs/Andrea_Speziari_CV.pdf" download class="btn-download-cv">
-        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Scarica CV
-      </a>
-    </aside>
-
-    <!-- ===== CONTENUTO ===== -->
-    <div class="content-area">
-
-      <nav class="tabs-nav" aria-label="Sezioni portfolio">
-        <button class="tab-btn active" type="button" data-tab="about">Chi sono</button>
-        <button class="tab-btn" type="button" data-tab="percorso">Percorso</button>
-        <button class="tab-btn" type="button" data-tab="progetti">Progetti</button>
-        <button class="tab-btn" type="button" data-tab="contatti">Contatti</button>
-      </nav>
-
-      <main id="main-content">
-
-        <!-- ===== TAB: CHI SONO ===== -->
-        <section class="tab-panel active" id="panel-about" data-panel="about">
-
-          <div class="about-hero reveal">
-            <div class="about-hero-copy">
-              <p class="panel-label">Profilo</p>
-              <h2>Ciao, sono <span>Andrea</span></h2>
-              <p class="about-lead">
-                Sono uno studente al terzo anno di Ingegneria Informatica presso l'Università degli Studi di Brescia.
-                Nel tempo libero sviluppo progetti web, tool digitali e piccole soluzioni pratiche, con l'obiettivo di
-                fare esperienza, migliorare ogni giorno e costruire competenze sempre più solide. Mi piace trasformare
-                idee concrete in progetti funzionanti: negli ultimi lavori ho sperimentato siti web, interfacce, tool
-                di automazione e piccoli sistemi utili, cercando sempre un equilibrio tra semplicità, chiarezza e
-                utilità reale. Sto ancora costruendo esperienza, quindi preferisco restare aperto a più possibilità:
-                sviluppo web, automazione, AI applicata, software e strumenti utili. In questa fase voglio soprattutto
-                mettermi alla prova, imparare più skill possibili e capire sul campo dove posso dare il meglio.
-              </p>
-            </div>
-
-            <div class="about-hero-visual reveal reveal-d1">
-              <div class="journey">
-                <canvas id="journey-canvas" role="img" aria-label="Animazione interattiva: un percorso continuo tra le mie competenze: Java, HTML/CSS, JavaScript, Python, Flask, API e intelligenza artificiale"></canvas>
-                <p class="journey-caption" id="journey-caption"></p>
-              </div>
-            </div>
-          </div>
-
-          <div class="stat-cards reveal reveal-d1">
-            <div class="stat-card">
-              <span class="stat-number">3°</span>
-              <span class="stat-label">Anno di corso</span>
-            </div>
-            <div class="stat-card">
-              <span class="stat-number">2</span>
-              <span class="stat-label">Progetti realizzati</span>
-            </div>
-            <div class="stat-card">
-              <span class="stat-number">6+</span>
-              <span class="stat-label">Tecnologie in uso</span>
-            </div>
-          </div>
-
-          <div class="doing-block reveal reveal-d2">
-            <h3 class="block-title">Di cosa mi occupo</h3>
-            <div class="doing-grid">
-              <div class="doing-card">
-                <span class="doing-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-                </span>
-                <h4>Sviluppo Web</h4>
-                <p>Siti e interfacce con HTML, CSS e JavaScript, curando struttura, leggibilità e responsive design.</p>
-              </div>
-              <div class="doing-card">
-                <span class="doing-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v6m0 0-3-3m3 3 3-3M5 14h14l-1.5 6h-11L5 14Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-                <h4>Tool & Automazione</h4>
-                <p>Script e applicazioni Python per automatizzare processi, integrando API esterne e gestione dati.</p>
-              </div>
-              <div class="doing-card">
-                <span class="doing-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 9h18" stroke="currentColor" stroke-width="1.6"/></svg>
-                </span>
-                <h4>UI / UX</h4>
-                <p>Layout, gerarchia dei contenuti e usabilità mobile, con attenzione alla chiarezza visiva.</p>
-              </div>
-              <div class="doing-card doing-card-learning">
-                <span class="doing-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none"><path d="M12 2 3 7l9 5 9-5-9-5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-                </span>
-                <h4>In apprendimento: AI applicata</h4>
-                <p>Sto studiando come integrare modelli e API di intelligenza artificiale in progetti reali.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ===== TAB: PERCORSO ===== -->
-        <section class="tab-panel" id="panel-percorso" data-panel="percorso">
-          <div class="section-heading reveal">
-            <p class="panel-label">Università</p>
-            <h2>Percorso e competenze</h2>
-          </div>
-
-          <div class="timeline reveal reveal-d1">
-            <div class="timeline-item">
-              <div class="timeline-marker"></div>
-              <div class="timeline-content">
-                <p class="timeline-year">Primo anno</p>
-                <ul class="course-list">
-                  <li>Algebra e Geometria</li>
-                  <li>Analisi Matematica I</li>
-                  <li>Elementi di Chimica</li>
-                  <li>Fisica Sperimentale I</li>
-                  <li>Probabilità e Statistica</li>
-                  <li>Fondamenti di Informatica e Programmazione</li>
-                  <li>Lingua Straniera: Inglese</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="timeline-marker"></div>
-              <div class="timeline-content">
-                <p class="timeline-year">Secondo anno</p>
-                <ul class="course-list">
-                  <li>Analisi Matematica e Ricerca Operativa</li>
-                  <li>Fisica Sperimentale (Elettromagnetismo)</li>
-                  <li>Calcolatori Elettronici</li>
-                  <li>Circuiti Elettrici per l'Elettronica</li>
-                  <li>Reti di Telecomunicazione</li>
-                  <li>Economia Applicata all'Ingegneria</li>
-                  <li>Fondamenti di Automatica</li>
-                  <li>Programmazione Avanzata Java e C</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="timeline-item timeline-item-current">
-              <div class="timeline-marker"></div>
-              <div class="timeline-content">
-                <p class="timeline-year">Terzo anno <span class="timeline-current-tag">In corso</span></p>
-                <ul class="course-list">
-                  <li>Sistemi Operativi e Impianti Informatici</li>
-                  <li>Ingegneria del Software</li>
-                  <li>Linguaggi di Programmazione e Basi di Dati</li>
-                  <li>Elettronica Generale</li>
-                  <li>Normative TLC</li>
-                  <li class="course-elective">Sistemi per l'Industria e PLC <span>a scelta</span></li>
-                  <li class="course-elective">Tecnologie dei Linguaggi Artificiali <span>a scelta</span></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div class="education-link-wrapper reveal">
-            <a href="https://unibs.coursecatalogue.cineca.it/corsi/2021/1476?linguaCC=it&codicione=0170106200800004" target="_blank" rel="noopener noreferrer" class="education-link">Scopri il mio percorso universitario</a>
-          </div>
-
-          <div class="skills-block-wrapper reveal reveal-d2">
-            <h3 class="block-title">Skills & Strumenti</h3>
-            <div class="skills-columns">
-              <div class="skills-col">
-                <p class="skills-col-label">Linguaggi & tool</p>
-                <div class="skills-tags">
-                  <span class="skill-tag">HTML</span>
-                  <span class="skill-tag">CSS</span>
-                  <span class="skill-tag">Java</span>
-                  <span class="skill-tag">Python</span>
-                  <span class="skill-tag">Git</span>
-                  <span class="skill-tag">GitHub</span>
-                  <span class="skill-tag">VS Code</span>
-                </div>
-              </div>
-              <div class="skills-col">
-                <p class="skills-col-label">In apprendimento</p>
-                <div class="skills-tags">
-                  <span class="skill-tag learning">JavaScript</span>
-                  <span class="skill-tag learning">SQL</span>
-                  <span class="skill-tag learning">AI applicata</span>
-                  <span class="skill-tag learning">API integration</span>
-                  <span class="skill-tag learning">UI/UX</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="cert-wrapper reveal reveal-d2">
-            <h3 class="block-title">Certificazioni</h3>
-            <article class="cert-card">
-              <div class="cert-head">
-                <div>
-                  <p class="cert-issuer">Udemy &middot; Alessandro Bemporad &middot; 27 settembre 2026 &middot; 20 ore</p>
-                  <h4>Python Pro 2026: La Guida Completa, da Zero a Professionista</h4>
-                </div>
-                <span class="cert-status">Completato</span>
-              </div>
-              <p class="cert-text">
-                Corso completo su Python: programmazione a oggetti, strutture dati, gestione dei file, virtual environment e database MongoDB.
-                Nella parte finale ho lavorato sull'integrazione delle API di intelligenza artificiale (OpenAI/ChatGPT) all'interno dei programmi.
-              </p>
-              <div class="project-tags">
-                <span class="skill-tag">Python</span>
-                <span class="skill-tag">OOP</span>
-                <span class="skill-tag">MongoDB</span>
-                <span class="skill-tag">API OpenAI</span>
-              </div>
-              <a href="https://www.udemy.com/certificate/UC-b74bcde4-ae3c-4f52-b160-19e3155f8a5b/" target="_blank" rel="noopener noreferrer" class="cert-link">Vedi l'attestato<span aria-hidden="true">&rarr;</span></a>
-            </article>
-          </div>
-        </section>
-
-        <!-- ===== TAB: PROGETTI ===== -->
-        <section class="tab-panel" id="panel-progetti" data-panel="progetti">
-          <div class="section-heading reveal">
-            <p class="panel-label">Progetti</p>
-            <h2>Lavori selezionati</h2>
-          </div>
-
-          <div class="projects-grid">
-            <article class="project-card reveal reveal-d1">
-              <div class="project-header">
-                <div>
-                  <p class="project-type">Tool web</p>
-                  <h3>Azienda Finder</h3>
-                </div>
-                <span class="project-status">Privato</span>
-              </div>
-
-              <p class="project-text">
-                Tool web sviluppato per automatizzare la ricerca di potenziali clienti sul territorio.
-                Raccoglie aziende per comune, integra Google Places API e OpenStreetMap e individua mail trovate o generate per facilitare il contatto.
-              </p>
-              <p class="project-text">
-                Le aziende possono essere salvate in un archivio organizzato per comune, esportate in PDF e selezionate in una coda di invio.
-                Il sistema permette anche di aprire direttamente il client di posta con i destinatari già precompilati, velocizzando le comunicazioni multiple.
-                La struttura del tool può essere estesa a settori diversi, aggiungendo filtri e criteri di ricerca più specifici.
-              </p>
-              <p class="project-text">
-                Oltre alla parte di ricerca, ho lavorato anche su un controllo delle chiamate API per limitare costi e utilizzi imprevisti.
-              </p>
-
-              <div class="project-tags">
-                <span class="skill-tag">Python</span>
-                <span class="skill-tag">Flask</span>
-                <span class="skill-tag">Google Places API</span>
-                <span class="skill-tag">OpenStreetMap</span>
-                <span class="skill-tag">PDF export</span>
-              </div>
-
-              <button class="btn-preview-toggle" type="button" aria-expanded="false">
-                Mostra anteprima
-              </button>
-
-              <div class="preview-dropdown">
-                <p class="preview-empty">In aggiornamento: nuova anteprima in arrivo a breve.</p>
-              </div>
-            </article>
-
-            <article class="project-card reveal reveal-d2">
-              <div class="project-banner">
-                <div class="project-banner-grid"></div>
-                <span>Web templates</span>
-              </div>
-
-              <div class="project-header">
-                <div>
-                  <p class="project-type">Siti web</p>
-                  <h3>Siti per attività locali</h3>
-                </div>
-                <span class="project-status">In aggiornamento</span>
-              </div>
-
-              <p class="project-text">
-                Raccolta di template web pensati per piccole attività locali, con struttura chiara, contatti immediati e presentazione semplice dei servizi.
-                L'obiettivo è creare basi riutilizzabili e adattabili a settori diversi.
-              </p>
-
-              <p class="project-text">
-                In questi progetti ho lavorato soprattutto su layout, gerarchia dei contenuti, usabilità mobile e chiarezza visiva.
-              </p>
-
-              <div class="project-tags">
-                <span class="skill-tag">HTML</span>
-                <span class="skill-tag">CSS</span>
-                <span class="skill-tag">Responsive design</span>
-                <span class="skill-tag">UI structure</span>
-              </div>
-
-              <button class="btn-preview-toggle" type="button" aria-expanded="false">
-                Mostra link e preview
-              </button>
-
-              <div class="preview-dropdown">
-                <p class="preview-empty">In aggiornamento: nuove anteprime in arrivo a breve.</p>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <!-- ===== TAB: CONTATTI ===== -->
-        <section class="tab-panel" id="panel-contatti" data-panel="contatti">
-          <div class="section-heading reveal">
-            <p class="panel-label">Contatti</p>
-            <h2>Parliamone</h2>
-          </div>
-
-          <div class="contact-wrapper reveal reveal-d1">
-            <p class="contact-intro">
-              Sono interessato a opportunità in cui poter continuare a imparare, collaborare e fare esperienza pratica.
-              Se vuoi contattarmi per un progetto, un confronto o una possibilità di lavoro, puoi scrivermi qui.
-            </p>
-
-            <div class="contact-grid">
-              <a href="mailto:spezioandre@gmail.com" class="contact-card">
-                <span class="contact-icon">✉</span>
-                <span class="contact-meta">
-                  <span class="contact-label">Email</span>
-                  <span class="contact-value">spezioandre@gmail.com</span>
-                </span>
-                <span class="contact-arrow">→</span>
-              </a>
-
-              <a href="https://github.com/sp3zzi" target="_blank" rel="noopener noreferrer" class="contact-card">
-                <span class="contact-icon">⌘</span>
-                <span class="contact-meta">
-                  <span class="contact-label">GitHub</span>
-                  <span class="contact-value">github.com/sp3zzi</span>
-                </span>
-                <span class="contact-arrow">→</span>
-              </a>
-            </div>
-          </div>
-        </section>
-
-      </main>
-
-      <footer class="site-footer">
-        <p>Andrea Speziari — Portfolio</p>
-      </footer>
+      <footer class="site-footer">Andrea Speziari — Portfolio</footer>
     </div>
-  </div>
+  </section>
 
-  <!-- ===== TAB BAR MOBILE ===== -->
-  <nav class="mobile-tabbar" aria-label="Sezioni portfolio (mobile)">
-    <button class="mobile-tab-btn active" type="button" data-tab="about">
-      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="1.6"/><path d="M5 20c1.4-3.6 4.2-5.4 7-5.4S17.6 16.4 19 20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      <span>Chi sono</span>
-    </button>
-    <button class="mobile-tab-btn" type="button" data-tab="percorso">
-      <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5a1 1 0 0 1 1-1h9l6 6v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 12h8M8 16h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      <span>Percorso</span>
-    </button>
-    <button class="mobile-tab-btn" type="button" data-tab="progetti">
-      <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" rx="1.4" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="3" width="8" height="8" rx="1.4" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="13" width="8" height="8" rx="1.4" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="13" width="8" height="8" rx="1.4" stroke="currentColor" stroke-width="1.6"/></svg>
-      <span>Progetti</span>
-    </button>
-    <button class="mobile-tab-btn" type="button" data-tab="contatti">
-      <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="m3.5 6 8.5 6.5L20.5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>Contatti</span>
-    </button>
+  <!-- ===== PAGINA: PROGETTI ===== -->
+  <section class="panel" id="progetti" data-i="2" aria-labelledby="h-progetti">
+    <div class="pin">
+      <header class="ph">
+        <div class="phl">
+          <button type="button" class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg><span>Torna agli strati</span></button>
+          <h2 id="h-progetti" tabindex="-1">Lavori selezionati</h2>
+        </div>
+        <nav class="mini" aria-label="Strati"><div class="mstack">
+          <button type="button" class="ms" data-j="0" aria-label="Vai a Chi sono"></button>
+          <button type="button" class="ms" data-j="1" aria-label="Vai a Percorso"></button>
+          <button type="button" class="ms on" data-j="2" aria-label="Vai a Progetti" aria-current="true"></button>
+          <button type="button" class="ms" data-j="3" aria-label="Vai a Contatti"></button>
+        </div></nav>
+      </header>
+      <div class="pb">
+        <div class="cols">
+          <article class="card">
+            <p class="k">Tool web <span>Privato</span></p>
+            <h3 class="pt">Azienda Finder</h3>
+            <p>Tool web sviluppato per automatizzare la ricerca di potenziali clienti sul territorio. Raccoglie aziende per comune, integra Google Places API e OpenStreetMap e individua mail trovate o generate per facilitare il contatto.</p>
+            <p>Le aziende possono essere salvate in un archivio organizzato per comune, esportate in PDF e selezionate in una coda di invio. Il sistema permette anche di aprire direttamente il client di posta con i destinatari già precompilati, velocizzando le comunicazioni multiple. La struttura del tool può essere estesa a settori diversi, aggiungendo filtri e criteri di ricerca più specifici.</p>
+            <p>Oltre alla parte di ricerca, ho lavorato anche su un controllo delle chiamate API per limitare costi e utilizzi imprevisti.</p>
+            <ul class="tags">
+              <li>Python</li>
+              <li>Flask</li>
+              <li>Google Places API</li>
+              <li>OpenStreetMap</li>
+              <li>PDF export</li>
+            </ul>
+            <button class="pv" type="button" aria-expanded="false" aria-controls="pv0">Mostra anteprima</button>
+            <div class="pvb" id="pv0"><div><p>In aggiornamento: nuova anteprima in arrivo a breve.</p></div></div>
+          </article>
+          <article class="card">
+            <p class="k">Siti web <span>In aggiornamento</span></p>
+            <h3 class="pt">Siti per attività locali</h3>
+            <p>Raccolta di template web pensati per piccole attività locali, con struttura chiara, contatti immediati e presentazione semplice dei servizi. L'obiettivo è creare basi riutilizzabili e adattabili a settori diversi.</p>
+            <p>In questi progetti ho lavorato soprattutto su layout, gerarchia dei contenuti, usabilità mobile e chiarezza visiva.</p>
+            <ul class="tags">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>Responsive design</li>
+              <li>UI structure</li>
+            </ul>
+            <button class="pv" type="button" aria-expanded="false" aria-controls="pv1">Mostra link e preview</button>
+            <div class="pvb" id="pv1"><div><p>In aggiornamento: nuove anteprime in arrivo a breve.</p></div></div>
+          </article>
+        </div>
+      </div>
+      <footer class="site-footer">Andrea Speziari — Portfolio</footer>
+    </div>
+  </section>
+
+  <!-- ===== PAGINA: CONTATTI ===== -->
+  <section class="panel" id="contatti" data-i="3" aria-labelledby="h-contatti">
+    <div class="pin">
+      <header class="ph">
+        <div class="phl">
+          <button type="button" class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg><span>Torna agli strati</span></button>
+          <h2 id="h-contatti" tabindex="-1">Parliamone</h2>
+        </div>
+        <nav class="mini" aria-label="Strati"><div class="mstack">
+          <button type="button" class="ms" data-j="0" aria-label="Vai a Chi sono"></button>
+          <button type="button" class="ms" data-j="1" aria-label="Vai a Percorso"></button>
+          <button type="button" class="ms" data-j="2" aria-label="Vai a Progetti"></button>
+          <button type="button" class="ms on" data-j="3" aria-label="Vai a Contatti" aria-current="true"></button>
+        </div></nav>
+      </header>
+      <div class="pb">
+        <div class="contact">
+          <p class="lead">Sono interessato a opportunità in cui poter continuare a imparare, collaborare e fare esperienza pratica. Se vuoi contattarmi per un progetto, un confronto o una possibilità di lavoro, puoi scrivermi qui.</p>
+          <ul class="cl">
+            <li><span>Email</span><a href="mailto:spezioandre@gmail.com">spezioandre@gmail.com</a></li>
+            <!-- TODO: quando crei l'account LinkedIn, decommenta e inserisci il tuo link
+            <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/TUO-PROFILO" target="_blank" rel="noopener noreferrer">linkedin.com/in/TUO-PROFILO</a></li>
+            -->
+            <li><span>GitHub</span><a href="https://github.com/sp3zzi" target="_blank" rel="noopener noreferrer">github.com/sp3zzi</a></li>
+            <li><span>Sede</span>Brescia, Italia</li>
+          </ul>
+          <a class="btn" href="assets/docs/Andrea_Speziari_CV.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M12 9v6m0 0-2.5-2.5M12 15l2.5-2.5"/></svg>Scarica il CV</a>
+        </div>
+      </div>
+      <footer class="site-footer">Andrea Speziari — Portfolio</footer>
+    </div>
+  </section>
+
+  <!-- ===== BARRA IN BASSO ===== -->
+  <nav class="dock" aria-label="Sezioni del portfolio">
+    <ul>
+      <li><button type="button" data-i="0" aria-label="Chi sono" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.4-3.6 4.2-5.4 7-5.4s5.6 1.8 7 5.4"/></svg><b aria-hidden="true">Chi sono</b></button></li>
+      <li><button type="button" data-i="1" aria-label="Percorso" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19V5h9l5 5v9z"/><path d="M8 12h8M8 16h6"/></svg><b aria-hidden="true">Percorso</b></button></li>
+      <li><button type="button" data-i="2" aria-label="Progetti" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg><b aria-hidden="true">Progetti</b></button></li>
+      <li><button type="button" data-i="3" aria-label="Contatti" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 6 8 6.5L20 6"/></svg><b aria-hidden="true">Contatti</b></button></li>
+      <li class="sep" aria-hidden="true"></li>
+      <li><a href="assets/docs/Andrea_Speziari_CV.pdf" download aria-label="Scarica il CV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M12 9v6m0 0-2.5-2.5M12 15l2.5-2.5"/></svg><b aria-hidden="true">CV</b></a></li>
+    </ul>
   </nav>
 
   <script src="assets/js/main.js"></script>
